@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شركة حمزاوي للمقاولات</title>
+<style>
+body{font-family:Arial;background:#f1f4f8;margin:0;color:#123653}
+header{background:#123653;color:white;text-align:center;padding:25px}
+main{padding:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;padding:25px 10px;text-align:center;border-radius:12px}
+section{background:white;padding:15px;margin-top:15px;border-radius:12px}
+input,button{width:100%;padding:14px;margin:7px 0;box-sizing:border-box}
+button{background:#123653;color:white;border:0;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+<h2>شركة حمزاوي للمقاولات</h2>
+<p>نظام إدارة المؤسسة</p>
+</header>
+<main>
+<h3>لوحة التحكم</h3>
+<div class="grid">
+<div class="card">🏗️<p>المشاريع</p></div>
+<div class="card">👷<p>العمال</p></div>
+<div class="card">🚜<p>المعدات</p></div>
+<div class="card">💰<p>الحسابات</p></div>
+<div class="card">🧾<p>الفواتير</p></div>
+<div class="card">📊<p>التقارير</p></div>
+</div>
+<section>
+<h3>إضافة مشروع</h3>
+<input id="name" placeholder="اسم المشروع">
+<input id="place" placeholder="موقع المشروع">
+<button onclick="save()">حفظ المشروع</button>
+<div id="result"></div>
+</section>
+</main>
+<script>
+function save(){
+let n=document.getElementById('name').value;
+let p=document.getElementById('place').value;
+if(!n){alert('اكتب اسم المشروع');return;}
+let d=JSON.parse(localStorage.getItem('projects')||'[]');
+d.push({n,p});
+localStorage.setItem('projects',JSON.stringify(d));
+document.getElementById('result').innerHTML+=
+'<p>🏗️ '+n+' - '+p+'</p>';
+document.getElementById('name').value='';
+document.getElementById('place').value='';
+}
+</script>
+</body>
+</html>
