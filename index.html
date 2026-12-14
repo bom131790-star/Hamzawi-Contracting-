@@ -6,85 +6,168 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>شركة حمزاوي للمقاولات</title>
 <style>
+:root{--navy:#101d32;--gold:#d6ad58;--bg:#f2f3f6}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f1f4f8;color:#172b3b}
-header{background:#123653;color:white;text-align:center;padding:22px}
-main{padding:14px}
+body{margin:0;background:var(--bg);font-family:Arial;color:#172238}
+header{background:linear-gradient(130deg,#0b1424,#203955);color:white;padding:22px;border-bottom:3px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:55px;height:55px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:29px}
+header h1{font-size:20px;margin:0 0 8px}
+header p{margin:0;color:#ddd;font-size:12px}
+.hero{margin:14px;background:linear-gradient(90deg,#101d32dd,#101d3266),url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1000') center/cover;border-radius:16px;min-height:165px;color:white;padding:23px;display:flex;flex-direction:column;justify-content:center}
+.hero h2{color:var(--gold);font-size:23px}
+main{padding:0 14px 30px}
+h2{font-size:18px;color:var(--navy)}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 12px}
+.heading small{color:#8791a0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:white;padding:15px;border-radius:13px;border-bottom:3px solid var(--gold)}
+.stat small{display:block;color:#8490a2;margin:8px 0}
+.stat strong{font-size:19px;overflow-wrap:anywhere}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card,section{background:white;padding:16px;border-radius:12px;margin-bottom:12px}
-.card{text-align:center;cursor:pointer;border:1px solid #e5e9ef}
-.card span{font-size:27px}
-.card b{display:block;margin-top:8px}
-h2{font-size:19px;color:#123653}
-input,select,button{width:100%;padding:13px;margin:6px 0;border-radius:8px;border:1px solid #ccd3dc;font-size:15px}
-button{background:#123653;color:white;border:0}
-.item{background:#f1f4f8;padding:10px;border-radius:8px;margin-top:8px;overflow-wrap:anywhere}
+.card{background:white;border-radius:13px;overflow:hidden;cursor:pointer}
+.card img{width:100%;height:95px;object-fit:cover}
+.card b{display:block;padding:12px}
+section{background:white;padding:15px;border-radius:14px;margin:13px 0;scroll-margin-top:12px}
+input,select,button{width:100%;padding:13px;margin:6px 0;border:1px solid #d8dee8;border-radius:9px;font-size:15px}
+button{background:var(--navy);color:white;border:0;font-weight:bold}
+.goldbtn{background:var(--gold);color:#172238}
+.item{background:#f3f5f8;padding:12px;border-radius:9px;margin-top:9px;line-height:1.8;overflow-wrap:anywhere;border-right:3px solid var(--gold)}
 .delete{background:#a52d2d;width:auto;padding:7px 12px}
+.money{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;gap:8px}
+.green{color:#16864b}.red{color:#b52b35}
+.note{font-size:12px;color:#8791a0;line-height:1.8}
+footer{text-align:center;color:#8791a0;padding:20px;font-size:12px}
+@media print{button{display:none}body{background:white}}
 </style>
 </head>
 <body>
 <header>
-<h2 style="color:white">شركة حمزاوي للمقاولات</h2>
-<p>نظام إدارة المؤسسة</p>
+<div class="brand">
+<div class="logo">ح</div>
+<div>
+<h1>شركة حمزاوي للمقاولات</h1>
+<p>إدارة المشاريع والإنشاءات والمعدات</p>
+</div>
+</div>
 </header>
+
+<div class="hero">
+<h2>مرحباً بكم في حمزاوي</h2>
+<p>نظام متكامل لإدارة المشاريع والمعدات والعمال والحسابات.</p>
+</div>
+
 <main>
+<div class="heading"><h2>لوحة التحكم</h2><small>ملخص المؤسسة</small></div>
+<div class="stats">
+<div class="stat">🏗️<small>المشاريع</small><strong id="projectCount">0</strong></div>
+<div class="stat">👷<small>العمال</small><strong id="workerCount">0</strong></div>
+<div class="stat">🚜<small>المعدات</small><strong id="equipmentCount">0</strong></div>
+<div class="stat">💰<small>الرصيد</small><strong id="balance">0</strong></div>
+</div>
+
+<div class="heading"><h2>أقسام المؤسسة</h2><small>اختر القسم</small></div>
 <div class="grid">
-<div class="card" onclick="openPage('projects')"><span>🏗️</span><b>المشاريع</b></div>
-<div class="card" onclick="openPage('workers')"><span>👷</span><b>العمال</b></div>
-<div class="card" onclick="openPage('equipment')"><span>🚜</span><b>المعدات</b></div>
-<div class="card" onclick="openPage('accounts')"><span>💰</span><b>الحسابات</b></div>
+<div class="card" onclick="openPage('projects')">
+<img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600" alt="مشاريع البناء">
+<b>🏗️ المشاريع</b>
+</div>
+<div class="card" onclick="openPage('workers')">
+<img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600" alt="العمال">
+<b>👷 العمال</b>
+</div>
+<div class="card" onclick="openPage('equipment')">
+<img src="https://images.unsplash.com/photo-1580901368919-7738efb0f87e?w=600" alt="المعدات">
+<b>🚜 المعدات والآليات</b>
+</div>
+<div class="card" onclick="openPage('accounts')">
+<img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600" alt="الحسابات">
+<b>💰 الحسابات</b>
+</div>
 </div>
 
 <section id="projects">
-<h2>إدارة المشاريع</h2>
+<h2>🏗️ إدارة المشاريع</h2>
 <input id="pname" placeholder="اسم المشروع">
 <input id="plocation" placeholder="موقع المشروع">
 <input id="pvalue" type="number" placeholder="قيمة المشروع">
-<button onclick="add('projects',['pname','plocation','pvalue'])">حفظ المشروع</button>
+<button class="goldbtn" onclick="add('projects',['pname','plocation','pvalue'])">حفظ المشروع</button>
 <div id="projectsList"></div>
 </section>
 
 <section id="workers">
-<h2>إدارة العمال</h2>
+<h2>👷 إدارة العمال</h2>
 <input id="wname" placeholder="اسم العامل">
 <input id="wphone" placeholder="رقم الهاتف">
 <input id="wsalary" type="number" placeholder="الراتب">
-<button onclick="add('workers',['wname','wphone','wsalary'])">حفظ العامل</button>
+<button class="goldbtn" onclick="add('workers',['wname','wphone','wsalary'])">حفظ العامل</button>
 <div id="workersList"></div>
 </section>
 
 <section id="equipment">
-<h2>المعدات والآليات</h2>
+<h2>🚜 المعدات والآليات</h2>
 <input id="ename" placeholder="اسم المعدة">
-<input id="estatus" placeholder="حالة المعدة">
-<button onclick="add('equipment',['ename','estatus'])">حفظ المعدة</button>
+<input id="eid" placeholder="رقم المعدة">
+<select id="estatus">
+<option>متاحة للعمل</option>
+<option>تعمل في مشروع</option>
+<option>تحت الصيانة</option>
+<option>متعطلة</option>
+<option>متوقفة مؤقتاً</option>
+<option>مؤجرة للغير</option>
+<option>بانتظار قطع غيار</option>
+<option>خارج الخدمة</option>
+</select>
+<button class="goldbtn" onclick="add('equipment',['ename','eid','estatus'])">حفظ المعدة</button>
 <div id="equipmentList"></div>
 </section>
 
 <section id="accounts">
-<h2>الحسابات والمصروفات</h2>
+<h2>💰 الحسابات والمصروفات</h2>
 <input id="aname" placeholder="بيان العملية">
-<input id="aamount" type="number" placeholder="المبلغ">
+<input id="aamount" type="number" placeholder="المبلغ بالريال اليمني">
 <select id="atype">
 <option value="إيراد">إيراد</option>
 <option value="مصروف">مصروف</option>
 </select>
-<button onclick="add('accounts',['aname','aamount','atype'])">حفظ العملية</button>
+<button class="goldbtn" onclick="add('accounts',['aname','aamount','atype'])">حفظ العملية</button>
+<div class="money"><b>إجمالي الإيرادات</b><strong id="income" class="green">0</strong></div>
+<div class="money"><b>إجمالي المصروفات</b><strong id="expenses" class="red">0</strong></div>
+<div class="money"><b>صافي الرصيد</b><strong id="net">0</strong></div>
 <div id="accountsList"></div>
 </section>
+
+<section>
+<h2>📊 التقارير</h2>
+<p class="note">يمكنك طباعة ملخص النظام أو حفظه PDF من هاتفك.</p>
+<button onclick="window.print()">طباعة التقرير / حفظ PDF</button>
+</section>
 </main>
+
+<footer>جميع الحقوق محفوظة © شركة حمزاوي للمقاولات</footer>
+
 <script>
+function getData(type){
+try{return JSON.parse(localStorage.getItem(type)||'[]')}
+catch(e){return []}
+}
+
 function add(type,ids){
 let values=ids.map(id=>document.getElementById(id).value.trim());
-if(values.some(v=>!v)){alert('يرجى تعبئة جميع الخانات');return;}
-let data=JSON.parse(localStorage.getItem(type)||'[]');
+if(values.some(v=>v==='')){
+alert('يرجى تعبئة جميع الخانات');
+return;
+}
+let data=getData(type);
 data.push({values:values});
 localStorage.setItem(type,JSON.stringify(data));
 ids.forEach(id=>document.getElementById(id).value='');
-show(type);
+refresh();
+alert('تم الحفظ بنجاح');
 }
+
 function show(type){
-let data=JSON.parse(localStorage.getItem(type)||'[]');
+let data=getData(type);
 let box=document.getElementById(type+'List');
 box.innerHTML='';
 data.forEach((item,i)=>{
@@ -95,19 +178,44 @@ let btn=document.createElement('button');
 btn.textContent='حذف';
 btn.className='delete';
 btn.onclick=()=>{
+if(confirm('هل تريد حذف هذا السجل؟')){
 data.splice(i,1);
 localStorage.setItem(type,JSON.stringify(data));
-show(type);
+refresh();
+}
 };
+div.appendChild(document.createElement('br'));
 div.appendChild(btn);
 box.appendChild(div);
 });
 }
+
+function refresh(){
+['projects','workers','equipment','accounts'].forEach(show);
+let projects=getData('projects');
+let workers=getData('workers');
+let equipment=getData('equipment');
+let accounts=getData('accounts');
+let income=0,expenses=0;
+accounts.forEach(item=>{
+let v=item.values;
+let amount=Number(v[1])||0;
+if(v[2]==='إيراد')income+=amount;
+else expenses+=amount;
+});
+document.getElementById('projectCount').textContent=projects.length;
+document.getElementById('workerCount').textContent=workers.length;
+document.getElementById('equipmentCount').textContent=equipment.length;
+document.getElementById('balance').textContent=(income-expenses).toLocaleString('en-US');
+document.getElementById('income').textContent=income.toLocaleString('en-US')+' ريال';
+document.getElementById('expenses').textContent=expenses.toLocaleString('en-US')+' ريال';
+document.getElementById('net').textContent=(income-expenses).toLocaleString('en-US')+' ريال';
+}
+
 function openPage(id){
 document.getElementById(id).scrollIntoView({behavior:'smooth'});
 }
-['projects','workers','equipment','accounts'].forEach(show);
+refresh();
 </script>
 </body>
 </html>
-
